@@ -36,6 +36,8 @@ class Submission(models.Model):
             while Submission.objects.filter(submission_id=new_id).exists():
                 new_id = generate_submission_id()
             self.submission_id = new_id
+            if 'user' in kwargs:
+                self.user = kwargs.pop('user')
         # Appel de clean() avant la sauvegarde
         self.full_clean()
         super().save(*args, **kwargs)
@@ -43,6 +45,11 @@ class Submission(models.Model):
     def __str__(self):
         return f"{self.submission_id} - {self.title}"
     def clean(self):
+        
+        if not hasattr(self, "user") or self.user is None:
+            return  
+        # if not self.user:
+        #     return  # si user pas encore assigné, on skip la validation
         """Validation personnalisée pour les soumissions."""
         if self.conference.start_date <= timezone.now().date():
             raise ValidationError("Vous ne pouvez soumettre que pour des conférences à venir.")
@@ -53,5 +60,5 @@ class Submission(models.Model):
             sumbission_date__date=today
         ).exclude(pk=self.pk).count()  # exclude self (utile en cas de modification)
 
-        if submissions_today >= 3:
+        if submissions_today >= 4:
             raise ValidationError("Vous avez déjà soumis 3 conférences aujourd'hui. Limite atteinte.")

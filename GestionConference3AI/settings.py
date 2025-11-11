@@ -59,7 +59,7 @@ ROOT_URLCONF = 'GestionConference3AI.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "GestionConference3AI" / "Templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -126,3 +126,12 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'UserApp.User'  # Specify the custom user model
+LOGIN_REDIRECT_URL="liste_conferences"
+LOGOUT_REDIRECT_URL="login"
+LOGIN_URL="login"
+
+import os
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
